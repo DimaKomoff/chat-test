@@ -1,0 +1,48 @@
+<!-- login.page.html -->
+<div class="login-container">
+  <mat-card class="login-card">
+    <h1 class="title">Please log in</h1>
+
+    <form [formGroup]="form" (submit)="login()">
+
+      <ng-container *ngFor="let field of fields">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ field.label }}</mat-label>
+
+          <input
+            matInput
+            [type]="field.type"
+            [formControlName]="field.key"
+          />
+
+          @if (
+            form.controls[field.key].touched &&
+            form.controls[field.key].hasError('required')
+          ) {
+          <mat-error>
+            {{ field.label }} is required
+          </mat-error>
+         }
+        </mat-form-field>
+
+      </ng-container>
+
+      <button
+        mat-raised-button
+        color="primary"
+        class="full-width"
+        type="submit"
+        [disabled]="form.invalid || loading()"
+      >
+            Sign Up
+      </button>
+
+    </form>
+
+    <p class="signup">
+      Or <a routerLink="/login">log in</a>.
+    </p>
+
+  </mat-card>
+</div>
